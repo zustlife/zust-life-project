@@ -1,0 +1,231 @@
+@import "tailwindcss";
+
+@layer base {
+  html {
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI',
+      Roboto, sans-serif;
+    scroll-behavior: smooth;
+    scroll-padding-top: 84px;
+    overflow-x: clip;
+  }
+
+  body {
+    margin: 0;
+    background-color: #f7f3e9;
+    color: #3E6F3A;
+    overflow-x: clip;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* Smooth touch momentum scrolling on iOS/mobile horizontal carousels */
+  .overflow-x-auto {
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(16, 59, 42, 0.22) transparent;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: 'Playfair Display', Georgia, serif;
+  }
+
+  #root {
+    min-height: 100svh;
+    width: 100%;
+  }
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: fadeUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.12s both;
+}
+
+.animate-fade-up-delay-1 {
+  animation: fadeUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.28s both;
+}
+
+.animate-fade-up-delay-2 {
+  animation: fadeUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.45s both;
+}
+
+.animate-fade-up-delay-3 {
+  animation: fadeUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.62s both;
+}
+
+.animate-fade-up-delay-4 {
+  animation: fadeUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.79s both;
+}
+
+.animate-fade-up-delay-5 {
+  animation: fadeUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.96s both;
+}
+
+@keyframes cwHeroZoom {
+  0% {
+    transform: scale(1);
+  }
+  100% {
+    transform: scale(1.06);
+  }
+}
+
+.cw-hero-zoom {
+  animation: cwHeroZoom 18s ease-in-out alternate infinite;
+}
+
+@keyframes qualityGlowDrift {
+  0% {
+    transform: translate3d(-4%, -3%, 0) scale(1);
+  }
+  100% {
+    transform: translate3d(5%, 4%, 0) scale(1.08);
+  }
+}
+
+.quality-glow-drift {
+  animation: qualityGlowDrift 14s ease-in-out alternate infinite;
+}
+
+[data-cw-reveal] {
+  opacity: 0;
+  transform: translate3d(0, 28px, 0);
+  transition:
+    opacity 0.72s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.72s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+[data-cw-reveal="left"] {
+  transform: translate3d(-28px, 0, 0);
+}
+
+[data-cw-reveal="right"] {
+  transform: translate3d(28px, 0, 0);
+}
+
+[data-cw-reveal="scale"] {
+  transform: scale(0.96) translate3d(0, 18px, 0);
+}
+
+[data-cw-reveal].is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+.zust-sec-reveal {
+  opacity: 0;
+  transform: scale(0.985) translate3d(0, 28px, 0);
+  transition:
+    opacity 0.72s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.72s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+.zust-sec-reveal.is-visible {
+  opacity: 1;
+  transform: scale(1) translate3d(0, 0, 0);
+}
+
+@keyframes hcpHeroImageEnter {
+  from {
+    opacity: 0;
+    transform: scale(1.035);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.hcp-hero-image-enter {
+  animation: hcpHeroImageEnter 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.08s both;
+}
+
+@keyframes hcpArcDrift {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  100% {
+    transform: translate3d(6px, -6px, 0) scale(1.03);
+  }
+}
+
+.hcp-arc-drift {
+  animation: hcpArcDrift 16s ease-in-out alternate infinite;
+}
+
+@keyframes zustHandwriteReveal {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes zustUnderlineDraw {
+  from {
+    stroke-dashoffset: 180;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.zust-handwrite-line {
+  animation: zustHandwriteReveal 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.zust-handwrite-underline {
+  stroke-dasharray: 180;
+  stroke-dashoffset: 180;
+  animation: zustUnderlineDraw 0.6s cubic-bezier(0.22, 1, 0.36, 1) 1.45s both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html,
+  .overflow-x-auto {
+    scroll-behavior: auto !important;
+  }
+
+  [data-cw-reveal],
+  .zust-sec-reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .animate-fade-up,
+  .animate-fade-up-delay-1,
+  .animate-fade-up-delay-2,
+  .animate-fade-up-delay-3,
+  .animate-fade-up-delay-4,
+  .animate-fade-up-delay-5,
+  .zust-handwrite-line,
+  .zust-handwrite-underline,
+  .hcp-hero-image-enter,
+  .hcp-arc-drift,
+  .cw-hero-zoom,
+  .quality-glow-drift {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
